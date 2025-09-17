@@ -1,0 +1,24 @@
+#include<bits/stdc++.h>
+using namespace std;
+
+int main()
+{
+    int n,k,cnt=0;
+    cin>>n>>k;
+    int a[n];
+    for(int i=0;i<n;i++)
+    {
+        cin>>a[i];
+    }
+    sort(a,a+n);
+    for(int i=0;i<n;i+=3)
+    {
+        if(i+2<n && a[i+2]+k<=5)
+        {
+            cnt++;
+        }
+    }
+    cout<<cnt;
+
+    return 0;
+}

@@ -1,0 +1,36 @@
+/*In the name of Allah, the most gracious and the most merciful.*/
+#include<bits/stdc++.h>
+#define fast_io ios::sync_with_stdio(0); cin.tie(0)
+#define YES cout<<"YES\n"
+#define NO cout<<"NO\n"
+#define pb push_back
+#define F first
+#define S second
+#define B begin()
+#define E end()
+#define rB rbegin()
+#define rE rend()
+#define L size()
+#define l_b lower_bound
+#define u_b upper_bound
+#define in(v) for(auto &x:v)cin>>x
+#define out(v) for(auto x:v)cout<<x<<" "
+#define int long long
+#define vi vector<int>
+#define vpi vector<pair<int,int>>
+using namespace std;
+
+signed main(){
+    fast_io;
+    int n,ans=0;cin>>n;
+    vi a(n),pf(n+1);in(a);
+    sort(a.B,a.E);
+    for(int i=0,j=1;i<n;i++){
+        if(a[i]>=pf[j-1]){
+            pf[j]=a[i]+pf[j-1];
+            j++;
+            ans++;
+        }
+    }
+    cout<<ans<<endl;
+}
